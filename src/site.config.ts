@@ -7,8 +7,6 @@ export const site = {
   url: 'https://ellenmaas.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
   previewUrl: 'https://ellen-maas.nick-c6f.workers.dev',
-  /** Zolang dit op false staat, test de klikronde het preview-adres. Weghalen bij de livegang. */
-  live: false,
   name: 'Kinesitherapie Ellen Maas',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
   description: 'Kinesitherapeut in Essen met specialisaties in bekkenbodemreëducatie, perinatale kinesitherapie, psychomotoriek bij kinderen en bobath therapie.',
