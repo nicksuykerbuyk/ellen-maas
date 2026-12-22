@@ -6,7 +6,7 @@ export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
   url: 'https://ellenmaas.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
-  previewUrl: '',
+  previewUrl: 'https://ellen-maas.nick-c6f.workers.dev',
   name: 'Kinesitherapie Ellen Maas',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
   description: 'Kinesitherapeut in Essen met specialisaties in bekkenbodemreëducatie, perinatale kinesitherapie, psychomotoriek bij kinderen en bobath therapie.',
@@ -75,7 +75,7 @@ export const site = {
      * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
      * die altijd slaagt: vervangen door de echte sleutel per site.
      */
-    turnstileSiteKey: '1x00000000000000000000AA',
+    turnstileSiteKey: '0x4AAAAAAG79_4bSR0FQ4gy0',
   },
 
   /**

@@ -32,6 +32,7 @@
   --color-faq: #ecf1f6;
   --color-hero-from: rgb(2 61 57);
   --color-hero-to: rgb(2 61 57 / 0.1);
+  --color-hero-to-gsm: rgb(2 61 57 / 0.55);
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);

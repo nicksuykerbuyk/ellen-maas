@@ -2,9 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Gegevens from '../components/Gegevens.astro';
+import { site } from '../site.config';
 ---
 
-<BaseLayout title="Contact" description="Maak een afspraak bij kinesitherapeut Ellen Maas, Dreveneind 14 in Essen: via het contactformulier of telefonisch op 03 667 73 11.">
+<BaseLayout title="Contact" description={`Maak een afspraak bij kinesitherapeut Ellen Maas, ${site.contact.address.street} in ${site.contact.address.city}: via het contactformulier of telefonisch op ${site.contact.phoneLabel}.`}>
   <section class="section section--alt">
     <div class="container duo duo--top">
       <div class="contact__tekst">
@@ -20,5 +21,5 @@ import Gegevens from '../components/Gegevens.astro';
 
 <style>
   .contact__tekst { display: grid; gap: var(--space-m); }
-  .contact__form { background: var(--color-bg); border-radius: 10px; padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); }
+  .contact__form { background: var(--color-bg); border-radius: var(--radius-m); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); }
 </style>

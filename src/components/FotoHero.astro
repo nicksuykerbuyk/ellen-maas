@@ -26,5 +26,5 @@ const { title, image, position = 'center' } = Astro.props;
   .foto-hero__tekst :global(p) { max-width: 46rem; }
   .foto-hero__tekst :global(.btn) { margin-top: var(--space-m); }
   /* Op gsm loopt de tekst over de volle breedte: verloop gelijkmatiger donker */
-  @media (max-width: 820px) { .foto-hero::before { background: linear-gradient(71deg, var(--color-hero-from) 0%, rgb(2 61 57 / 0.55) 100%); } }
+  @media (max-width: 820px) { .foto-hero::before { background: linear-gradient(71deg, var(--color-hero-from) 0%, var(--color-hero-to-gsm) 100%); } }
 </style>
