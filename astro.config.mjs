@@ -36,18 +36,16 @@ export default defineConfig({
    */
   fonts: [
     {
-      // Standaard: Inter (variabel), lokaal uit het npm-pakket @fontsource-variable/inter.
+      // Zelfde lettertype als de vorige site, lokaal uit het npm-pakket van Fontsource.
       provider: fontProviders.local(),
-      name: 'Inter',
+      name: 'Poppins',
       cssVariable: '--font-brand-body',
       fallbacks: ['system-ui', 'sans-serif'],
       options: {
         variants: [
-          {
-            weight: '100 900',
-            style: 'normal',
-            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
-          },
+          { weight: 400, style: 'normal', src: ['./node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2'] },
+          { weight: 500, style: 'normal', src: ['./node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2'] },
+          { weight: 600, style: 'normal', src: ['./node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2'] },
         ],
       },
     },

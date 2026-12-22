@@ -1,0 +1,33 @@
+---
+/** Kaarten met alle specialisaties, in volgorde van `order`. */
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+
+const items = (await getCollection('specialisaties')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<ul class="kaarten">
+  {items.map(({ id, data }) => (
+    <li class="kaart">
+      <Picture src={data.image} alt="" widths={[420, 640, 840]} sizes="(max-width: 640px) 100vw, 400px" formats={['avif', 'webp']} />
+      <div class="kaart__tekst">
+        <h3><a href={`/specialisaties/${id}/`}>{data.title}</a></h3>
+        <p>{data.summary}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .kaarten { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-l); list-style: none; padding: 0; }
+  .kaart { position: relative; flex: 0 1 calc((100% - 2 * var(--space-l)) / 3); min-width: min(100%, 280px); display: flex; flex-direction: column; background: var(--color-card); border-radius: var(--radius-m); overflow: hidden; transition: box-shadow 0.2s; }
+  .kaart:hover, .kaart:focus-within { box-shadow: var(--shadow-m); }
+  .kaart :global(img) { width: 100%; aspect-ratio: 7 / 5; object-fit: cover; }
+  .kaart__tekst { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-m) var(--space-s); }
+  .kaart h3 { font-size: var(--text-l); font-weight: 600; }
+  .kaart h3 a { color: var(--color-text); text-decoration: none; }
+  .kaart h3 a::after { content: ''; position: absolute; inset: 0; }
+  .kaart:hover h3 a { color: var(--color-primary); }
+  .kaart p { color: var(--color-text-muted); }
+  @media (max-width: 640px) { .kaart { flex-basis: 100%; } }
+</style>

@@ -56,6 +56,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const message = get('message').slice(0, 5000);
   const subject = get('subject').slice(0, 150).replace(/[\r\n]/g, ' ') || 'Nieuwe aanvraag via de website';
   const page = get('page').slice(0, 200);
+  const topic = get('topic').slice(0, 150).replace(/[\r\n]/g, ' ');
 
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return fail('Vul je naam, een geldig e-mailadres en je bericht in.');
@@ -80,6 +81,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     ['Naam', name],
     ['E-mail', email],
     ...(phone ? ([['Telefoon', phone]] as [string, string][]) : []),
+    ...(topic ? ([['Onderwerp', topic]] as [string, string][]) : []),
     ['Pagina', page],
   ];
   const html = `
@@ -94,7 +96,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   try {
     await sendMail(
       {
-        subject: `${subject} – ${name.replace(/[\r\n]/g, ' ')}`,
+        subject: `${topic ? `${subject}: ${topic}` : subject} – ${name.replace(/[\r\n]/g, ' ')}`,
         html,
         text,
         replyTo: { email, name: name.replace(/[\r\n]/g, ' ') },

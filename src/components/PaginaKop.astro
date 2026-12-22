@@ -1,0 +1,28 @@
+---
+/** Grijze kop met tekst links en foto rechts (Praktisch en de specialisaties). */
+import { Picture } from 'astro:assets';
+import foto from '../assets/fotos/ellen-praktijk-1.jpg';
+
+interface Props { title: string; intro: string }
+const { title, intro } = Astro.props;
+---
+
+<section class="pagina-kop">
+  <div class="container duo">
+    <div class="pagina-kop__tekst">
+      <h1>{title}</h1>
+      <p>{intro}</p>
+      <div class="pagina-kop__knoppen"><slot /></div>
+    </div>
+    <Picture src={foto} alt="Ellen Maas in haar praktijkruimte" widths={[480, 800, 1067]} sizes="(max-width: 820px) 100vw, 600px" formats={['avif', 'webp']} loading="eager" />
+  </div>
+</section>
+
+<style>
+  .pagina-kop { background: var(--color-bg-alt); padding-block: clamp(2.5rem, 2rem + 2vw, 3.75rem); }
+  .pagina-kop__tekst { display: grid; gap: var(--space-m); }
+  /* Lange woorden (Bekkenbodemreëducatie) moeten ook op een smalle gsm op één regel passen */
+  .pagina-kop h1 { font-size: min(var(--text-xxl), 6.8vw); }
+  .pagina-kop h1::after { content: ''; display: block; width: 150px; height: 3px; margin-top: 0.45em; background: currentColor; }
+  .pagina-kop__knoppen { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+</style>

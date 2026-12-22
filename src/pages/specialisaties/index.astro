@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FotoHero from '../../components/FotoHero.astro';
+import SpecialisatieKaarten from '../../components/SpecialisatieKaarten.astro';
+import hero from '../../assets/fotos/praktijk-3.jpg';
+---
+
+<BaseLayout title="Specialisaties" description="Bekkenbodemreëducatie, perinatale kinesitherapie, psychomotoriek bij kinderen, bobath therapie en algemene kinesitherapie bij Ellen Maas in Essen.">
+  <FotoHero title="Specialisaties" image={hero} position="71% 42%">
+    <p>Neem een kijkje tussen mijn specialisaties. Als ik je ergens mee kan helpen, neem contact op via onderstaande knop.</p>
+    <a class="btn btn--primary" href="/contact/">Contact opnemen</a>
+  </FotoHero>
+  <section class="section">
+    <div class="container">
+      <h2 class="midden">Bekijk waarmee ik u kan helpen</h2>
+      <SpecialisatieKaarten />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>.midden { text-align: center; margin-bottom: var(--space-l); }</style>

@@ -9,33 +9,45 @@
 
 :root {
   /* Kleuren */
-  --color-primary: #1f3a5f;
+  --color-primary: #0a7069;
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
+  --color-accent: #0d8179;
   --color-accent-contrast: #ffffff;
-  --color-text: #1b1b1b;
-  --color-text-muted: #5c5c5c;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5a5a5a;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
+  --color-bg-alt: #f2f2f2;
+  --color-border: #d6dbda;
   --color-success: #2e7d4f;
   --color-error: #b3261e;
+
+  --color-heading: #262352;
+  --color-dark: #032422;
+  --color-dark-contrast: #ffffff;
+  --color-header: #04403c;
+  --color-brand: #12a79d; /* logokleur: alleen voor vlakken en iconen, te licht voor tekst op wit */
+  --color-soft: #edf5f5;
+  --color-card: #ebebeb;
+  --color-panel: #edf8fd;
+  --color-faq: #ecf1f6;
+  --color-hero-from: rgb(2 61 57);
+  --color-hero-to: rgb(2 61 57 / 0.1);
 
   /* Lettertypes */
   --font-body: var(--font-brand-body);
   /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
   --font-heading: var(--font-body);
-  --font-weight-heading: 700;
-  --line-height-body: 1.6;
-  --line-height-heading: 1.15;
+  --font-weight-heading: 500;
+  --line-height-body: 1.75;
+  --line-height-heading: 1.25;
 
   /* Typografische schaal (vloeiend tussen mobiel en desktop) */
-  --text-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
-  --text-m: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
-  --text-l: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
-  --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: clamp(1.25rem, 1.15rem + 0.4vw, 1.4rem);
+  --text-xl: clamp(1.65rem, 1.4rem + 1vw, 2.25rem);
   --text-xxl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
-  --text-hero: clamp(2.5rem, 1.8rem + 3.2vw, 4.25rem);
+  --text-hero: clamp(2.35rem, 1.8rem + 2.6vw, 4rem);
 
   /* Spacing (vloeiend) */
   --space-xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
@@ -43,19 +55,19 @@
   --space-m: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
   --space-l: clamp(2rem, 1.7rem + 1.2vw, 3rem);
   --space-xl: clamp(3rem, 2.4rem + 2.4vw, 5rem);
-  --space-section: clamp(4rem, 3rem + 4vw, 7.5rem);
+  --space-section: clamp(3.5rem, 2.8rem + 2.6vw, 5.625rem);
 
   /* Vorm */
   --radius-s: 4px;
   --radius-m: 8px;
   --radius-l: 16px;
-  --radius-button: var(--radius-m);
+  --radius-button: 5px;
   --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 
   /* Layout */
-  --container-width: 1200px;
+  --container-width: 1260px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 90px;
 }

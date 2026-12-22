@@ -1,31 +1,32 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../site.config';
+import logo from '../assets/logo.png';
 
 const current = Astro.url.pathname;
+const actief = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
 ---
 
 <header class="site-header">
   <div class="container site-header__inner">
     <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
-      <!-- Vervang door het logo van de klant: <img src="/logo.svg" alt="" width="160" height="40" /> -->
-      <span>{site.name}</span>
+      <Image src={logo} alt="" height={60} densities={[1, 2]} loading="eager" />
     </a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Hoofdmenu">
+      <ul>
+        {site.nav.map((item) => (
+          <li><a href={item.href} aria-current={actief(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {site.headerCta && <a class="btn btn--primary site-header__cta" href={site.headerCta.href}>{site.headerCta.label}</a>}
 
     <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span>
       <span class="site-header__burger" aria-hidden="true"></span>
     </button>
-
-    <nav id="site-nav" class="site-nav" aria-label="Hoofdmenu">
-      <ul>
-        {site.nav.map((item) => (
-          <li>
-            <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
-      {site.headerCta && <a class="btn btn--primary" href={site.headerCta.href}>{site.headerCta.label}</a>}
-    </nav>
   </div>
 </header>
 
@@ -46,44 +47,32 @@ const current = Astro.url.pathname;
 </script>
 
 <style>
-  .site-header {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
-  }
-  .site-header__inner {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--space-m);
-    min-height: var(--header-height);
-  }
-  .site-header__logo { font-weight: 700; font-size: var(--text-l); text-decoration: none; color: var(--color-text); }
-  .site-nav { display: flex; align-items: center; gap: var(--space-m); }
-  .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
-  .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 500; }
-  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-header); color: var(--color-dark-contrast); }
+  .site-header__inner { display: flex; align-items: center; gap: var(--space-l); min-height: var(--header-height); }
+  .site-header__logo img { height: 60px; width: auto; }
+  .site-nav { margin-right: auto; margin-left: var(--space-l); }
+  .site-nav ul { display: flex; gap: var(--space-l); list-style: none; padding: 0; }
+  .site-nav a { color: inherit; text-decoration: none; padding-block: 0.5em; }
+  .site-nav a:hover, .site-nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--color-brand); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 
-  .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
-  .site-header__burger, .site-header__burger::before, .site-header__burger::after {
-    display: block; width: 24px; height: 2px; background: currentColor; position: relative; transition: transform 0.2s;
-  }
+  .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; margin-right: -0.75rem; cursor: pointer; color: inherit; }
+  .site-header__burger, .site-header__burger::before, .site-header__burger::after { display: block; width: 26px; height: 2px; background: currentColor; position: relative; transition: transform 0.2s; }
   .site-header__burger::before, .site-header__burger::after { content: ''; position: absolute; }
-  .site-header__burger::before { top: -7px; }
-  .site-header__burger::after { top: 7px; }
+  .site-header__burger::before { top: -8px; }
+  .site-header__burger::after { top: 8px; }
   [aria-expanded='true'] .site-header__burger { background: transparent; }
-  [aria-expanded='true'] .site-header__burger::before { transform: translateY(7px) rotate(45deg); }
-  [aria-expanded='true'] .site-header__burger::after { transform: translateY(-7px) rotate(-45deg); }
+  [aria-expanded='true'] .site-header__burger::before { transform: translateY(8px) rotate(45deg); }
+  [aria-expanded='true'] .site-header__burger::after { transform: translateY(-8px) rotate(-45deg); }
 
-  @media (max-width: 860px) {
+  @media (max-width: 960px) {
+    .site-header { --header-height: 72px; }
+    .site-header__logo { margin-right: auto; }
+    .site-header__logo img { height: 46px; }
+    .site-header__cta { display: none; }
     .site-header__toggle { display: block; }
-    .site-nav {
-      display: none;
-      position: absolute; top: 100%; left: 0; right: 0;
-      flex-direction: column; align-items: stretch;
-      padding: var(--space-m) var(--gutter) var(--space-l);
-      background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border);
-      box-shadow: var(--shadow-m);
-    }
-    .site-nav.is-open { display: flex; }
-    .site-nav ul { flex-direction: column; gap: var(--space-s); }
+    .site-nav { display: none; margin: 0; position: absolute; top: 100%; left: 0; right: 0; padding: var(--space-m) var(--gutter); background: var(--color-header); box-shadow: var(--shadow-m); }
+    .site-nav.is-open { display: block; }
+    .site-nav ul { flex-direction: column; gap: var(--space-xs); }
+    .site-nav a { display: block; }
   }
 </style>

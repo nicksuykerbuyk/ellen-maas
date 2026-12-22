@@ -1,0 +1,32 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FotoHero from '../components/FotoHero.astro';
+import hero from '../assets/fotos/praktijk-3.jpg';
+import portret from '../assets/fotos/ellen-portret.jpg';
+---
+
+<BaseLayout title="Over mij" description="Ellen Maas, licentiaat in de kinesitherapie sinds 2003 en sinds 2013 een eigen praktijk in Essen.">
+  <FotoHero title="Over mij" image={hero} position="50% 22%">
+    <p>Welkom bij mijn praktijk voor kinesitherapie met specialisaties in bekkenbodemreëducatie, perinatale kinesitherapie, psychomotoriek bij kinderen en bobath therapie. Je kan bij mij ook terecht voor algemene kinesitherapie.</p>
+  </FotoHero>
+  <section class="section section--soft">
+    <div class="container duo">
+      <div class="prose">
+        <h2>Wie ben ik</h2>
+        <p>Hallo, mijn naam is Ellen Maas en ik ben in 2003 afgestudeerd als licentiaat in de kinesitherapie. Jarenlang heb ik in een groepspraktijk gewerkt, alsook in een centrum voor kinderen met een meervoudige beperking en later als gonbegeleider/ondersteuner in het onderwijs.</p>
+        <p>Als trotse mama van 2 kinderen heb ik tijdens mijn zwangerschap ondervonden om vooral te genieten van deze bijzondere en unieke ervaring, maar ook dat het belangrijk is om goed voor je lichaam te zorgen. Voldoende voorbereid te zijn op de bevalling, de postnatale periode en de invloed op je bekkenbodemspieren draagt bij tot een goed herstel en het versterken van je lichaam.</p>
+        <p>Door dit alles is mijn ervaring en kennis gegroeid in algemene kinesitherapie, heb ik me verdiept in psychomotoriek bij kinderen en bekkenbodemreëducatie.</p>
+        <p>In 2013 richtte ik mijn eigen praktijk op en ben sinds 2023 enkel hier werkzaam. Ik blijf mij constant bijscholen zodat ik u met de recentste kennis en technieken verder kan helpen.</p>
+        <p>Goed luisteren en de tijd nemen om te bieden wat je lichaam of dat van je kind nodig heeft, vind ik belangrijk.</p>
+        <p>Van harte welkom!</p>
+        <p>Ellen</p>
+      </div>
+      <Picture src={portret} alt="Portret van Ellen Maas" widths={[400, 584]} sizes="(max-width: 820px) 100vw, 584px" formats={['avif', 'webp']} class="portret" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .duo :global(.portret) { max-width: 584px; margin-inline: auto; }
+</style>

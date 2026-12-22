@@ -19,8 +19,9 @@ const imageUrl = new URL(image, site.url).href;
 const { address } = site.contact;
 const organization = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'MedicalBusiness',
   name: site.name,
+  image: new URL(site.ogImage, site.url).href,
   url: site.url,
   description: site.description,
   ...(site.contact.email && { email: site.contact.email }),

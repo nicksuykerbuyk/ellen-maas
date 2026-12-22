@@ -1,20 +1,78 @@
 ---
-/**
- * Homepage: wordt per klant volledig zelf gebouwd.
- * Dit is enkel een tijdelijke plaatshouder zodat de starter bouwt.
- */
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactBlock from '../components/sections/ContactBlock.astro';
+import FotoHero from '../components/FotoHero.astro';
+import SpecialisatieKaarten from '../components/SpecialisatieKaarten.astro';
+import hero from '../assets/fotos/algemene-kine-1.jpg';
+import ellen from '../assets/fotos/ellen-praktijk-1.jpg';
+import been from '../assets/fotos/algemene-kine-3.jpg';
+import toestel from '../assets/fotos/algemene-kine-2.jpg';
 ---
 
+{/* noindex blijft staan tot de site live gaat */}
 <BaseLayout noindex>
-  <section class="section">
-    <div class="container container--narrow stack">
-      <p class="eyebrow">Billie Branding starter</p>
-      <h1>Hier komt de homepage</h1>
-      <p>Deze pagina wordt per klant op maat gebouwd.</p>
+  <FotoHero title="Kinesitherapie Ellen Maas" image={hero} position="50% 22%">
+    <p>Welkom bij Ellen Maas, kinesitherapeute met specialisaties in bekkenbodemreëducatie, perinatale kinesitherapie, psychomotoriek bij kinderen en bobath therapie. Je kan bij haar ook terecht voor algemene kinesitherapie.</p>
+    <p>Elke therapie wordt professioneel aangepast aan de noden van de patiënt.</p>
+    <a class="btn btn--primary" href="/contact/">Maak een afspraak</a>
+  </FotoHero>
+
+  <section class="section section--soft">
+    <div class="container duo">
+      <div class="prose">
+        <h2>Welkom in mijn praktijk!</h2>
+        <p>Ik ben Ellen Maas, afgestudeerd als licentiaat in de kinesitherapie in 2003. Na ervaring in diverse settings ben ik sinds 2013 eigenaar van mijn praktijk.</p>
+        <p>Als moeder van twee kinderen benadruk ik het belang van lichaamszorg, vooral tijdens de zwangerschap. Mijn expertise omvat algemene kinesitherapie, psychomotoriek bij kinderen en bekkenbodemreëducatie. Ik blijf mezelf bijscholen om up-to-date te blijven. Bij mijn praktijk staat goed luisteren centraal, en ik neem de tijd om te bieden wat het lichaam nodig heeft.</p>
+        <p>Van harte welkom!</p>
+        <p class="knop"><a class="btn btn--outline" href="/over-mij/">Meer over mij</a></p>
+      </div>
+      <Picture src={ellen} alt="Ellen Maas in haar praktijkruimte" widths={[480, 800, 1067]} sizes="(max-width: 820px) 100vw, 600px" formats={['avif', 'webp']} />
     </div>
   </section>
 
-  <ContactBlock />
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="midden">Waarvoor kan je bij mij terecht?</h2>
+      <SpecialisatieKaarten />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container panelen">
+      <div class="paneel">
+        <div class="paneel__tekst prose">
+          <h2>Wat is kinesitherapie?</h2>
+          <p>Kinesitherapie betekent “behandelen door bewegen”. Met kinesitherapie verbeteren en behouden we, binnen een wetenschappelijke omkadering, de kwaliteit van bewegen. Bij Ellen Maas kinesitherapie streven we naar een juiste combinatie van verschillende therapieën, aangevuld met oefeningen en gericht (bewegings)advies.</p>
+          <p class="knop"><a class="btn btn--outline" href="/contact/">Afspraak inplannen</a></p>
+        </div>
+        <Picture src={been} alt="Behandeling van het been op de behandeltafel" widths={[480, 800, 1200]} sizes="(max-width: 820px) 100vw, 740px" formats={['avif', 'webp']} />
+      </div>
+      <div class="paneel paneel--om">
+        <div class="paneel__tekst prose">
+          <h2>Een persoonlijke aanpak</h2>
+          <p>U wordt steeds geholpen door dezelfde therapeut waardoor een individuele, discrete en professionele aanpak wordt gegarandeerd. Na een uitgebreid intakegesprek bespreken we de mogelijke behandelingsopties afhankelijk van de klachten en pathologie. Ik hecht veel belang aan een veilige, rustige en vertrouwde omgeving.</p>
+          <p>U bent bij mij in goede handen!</p>
+          <p class="knop"><a class="btn btn--outline" href="/specialisaties/">Bekijk specialisaties</a></p>
+        </div>
+        <Picture src={toestel} alt="Patiënt oefent op een crosstrainer" widths={[480, 800, 1200]} sizes="(max-width: 820px) 100vw, 740px" formats={['avif', 'webp']} />
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .midden { text-align: center; margin-bottom: var(--space-l); }
+  .knop { margin-top: var(--space-m) !important; }
+  .panelen { display: grid; gap: var(--space-l); }
+  .paneel { display: grid; gap: var(--space-l); grid-template-columns: minmax(0, 1.24fr) minmax(0, 1.86fr); }
+  .paneel--om { grid-template-columns: minmax(0, 1.86fr) minmax(0, 1.24fr); }
+  .paneel--om .paneel__tekst { order: 2; }
+  .paneel__tekst { background: var(--color-panel); border-radius: var(--radius-m); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); align-content: center; }
+  .paneel__tekst h2 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.85rem); margin-top: 0; }
+  .paneel :global(picture) { min-height: 100%; }
+  .paneel :global(img) { width: 100%; height: 100%; min-height: 260px; object-fit: cover; border-radius: var(--radius-m); }
+  @media (max-width: 820px) {
+    .paneel, .paneel--om { grid-template-columns: minmax(0, 1fr); gap: var(--space-s); }
+    .paneel--om .paneel__tekst { order: 0; }
+  }
+</style>

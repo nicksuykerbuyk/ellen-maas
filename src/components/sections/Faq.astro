@@ -8,10 +8,9 @@ interface Props {
   title?: string;
   intro?: string;
   items: { question: string; answer: string }[];
-  variant?: 'plain' | 'alt';
 }
 
-const { title = 'Veelgestelde vragen', intro, items, variant = 'plain' } = Astro.props;
+const { title = 'Veelgestelde vragen', intro, items } = Astro.props;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -24,8 +23,8 @@ const schema = {
 };
 ---
 
-<section class:list={['section', variant === 'alt' && 'section--alt']}>
-  <div class="container container--narrow stack">
+<section class="section faq-sectie">
+  <div class="container stack">
     <h2>{title}</h2>
     {intro && <p>{intro}</p>}
     <div class="faq">
@@ -41,15 +40,13 @@ const schema = {
 </section>
 
 <style>
-  .faq { border-top: 1px solid var(--color-border); }
-  .faq__item { border-bottom: 1px solid var(--color-border); }
-  .faq__item summary {
-    display: flex; justify-content: space-between; align-items: center; gap: var(--space-s);
-    padding-block: var(--space-m);
-    font-weight: 600; cursor: pointer; list-style: none;
-  }
+  .faq-sectie { background: var(--color-faq); }
+  .faq-sectie h2 { text-align: center; font-weight: 600; }
+  .faq { display: grid; gap: var(--space-s); }
+  .faq__item { background: var(--color-bg); border-radius: 10px; box-shadow: 0 2px 14px rgb(0 0 0 / 0.08); }
+  .faq__item summary { display: flex; align-items: center; gap: var(--space-s); padding: var(--space-s) var(--space-m); font-weight: 500; color: var(--color-heading); cursor: pointer; list-style: none; }
   .faq__item summary::-webkit-details-marker { display: none; }
-  .faq__item summary::after { content: '+'; font-size: 1.5em; line-height: 1; color: var(--color-accent); transition: transform 0.2s; }
-  .faq__item[open] summary::after { transform: rotate(45deg); }
-  .faq__answer { padding-bottom: var(--space-m); color: var(--color-text-muted); }
+  .faq__item summary::before { content: '+'; flex: none; width: 1em; font-size: 1.4em; line-height: 1; color: var(--color-accent); }
+  .faq__item[open] summary::before { content: '–'; }
+  .faq__answer { padding: 0 var(--space-m) var(--space-m) calc(var(--space-m) + 1.4em + var(--space-s)); }
 </style>

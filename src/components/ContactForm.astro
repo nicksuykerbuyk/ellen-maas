@@ -9,9 +9,11 @@ interface Props {
   /** Onderwerp dat in de mail komt, handig als er meerdere formulieren zijn */
   subject?: string;
   showPhone?: boolean;
+  /** Extra veld 'Onderwerp' (komt in de onderwerpregel van de mail) */
+  showTopic?: boolean;
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const { subject = 'Nieuwe aanvraag via de website', showPhone = true, showTopic = false } = Astro.props;
 ---
 
 <form class="contact-form" method="post" action="/api/contact" novalidate>
@@ -38,6 +40,13 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
     <label>
       <span>Telefoonnummer</span>
       <input type="tel" name="phone" autocomplete="tel" maxlength="40" />
+    </label>
+  )}
+
+  {showTopic && (
+    <label>
+      <span>Onderwerp *</span>
+      <input type="text" name="topic" required maxlength="150" />
     </label>
   )}
 
@@ -91,10 +100,10 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
           page_path: location.pathname,
         });
         form.reset();
-        status.textContent = 'Bedankt! We nemen zo snel mogelijk contact met je op.';
+        status.textContent = 'Bedankt voor uw bericht! Het is verzonden.';
         status.classList.add('is-success');
       } catch (err) {
-        status.textContent = (err as Error).message + ' Probeer het opnieuw of mail ons rechtstreeks.';
+        status.textContent = (err as Error).message + ' Probeer het opnieuw of mail me rechtstreeks.';
         status.classList.add('is-error');
       } finally {
         button.disabled = false;

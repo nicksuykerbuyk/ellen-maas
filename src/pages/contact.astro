@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Gegevens from '../components/Gegevens.astro';
+---
+
+<BaseLayout title="Contact" description="Maak een afspraak bij kinesitherapeut Ellen Maas, Dreveneind 14 in Essen: via het contactformulier of telefonisch op 03 667 73 11.">
+  <section class="section section--alt">
+    <div class="container duo duo--top">
+      <div class="contact__tekst">
+        <h1>Contact opnemen</h1>
+        <p>Voor het maken van een afspraak kan je gebruik maken van het contactformulier of ben ik telefonisch bereikbaar.</p>
+        <p>Heeft u meer vragen over de behandelingen, neem gerust contact op en ik help u graag verder.</p>
+        <Gegevens />
+      </div>
+      <div class="contact__form"><ContactForm showPhone={false} showTopic subject="Bericht via ellenmaas.be" /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact__tekst { display: grid; gap: var(--space-m); }
+  .contact__form { background: var(--color-bg); border-radius: 10px; padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); }
+</style>

@@ -1,0 +1,30 @@
+---
+/** Kop met foto en groen verloop (Home, Specialisaties, Over mij). */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { title: string; image: ImageMetadata; position?: string }
+const { title, image, position = 'center' } = Astro.props;
+---
+
+<section class="foto-hero">
+  <Picture src={image} alt="" widths={[640, 900, 1200]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" class="foto-hero__img" style={`object-position: ${position}`} />
+  <div class="container">
+    <div class="foto-hero__tekst stack">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .foto-hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(4.5rem, 3rem + 6vw, 8.125rem); background: var(--color-header); color: var(--color-dark-contrast); }
+  .foto-hero :global(.foto-hero__img) { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .foto-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(71deg, var(--color-hero-from) 10%, var(--color-hero-to) 100%); }
+  .foto-hero h1 { color: inherit; font-size: var(--text-hero); line-height: 1.15; }
+  .foto-hero__tekst { max-width: 50rem; --stack-space: var(--space-s); }
+  .foto-hero__tekst :global(p) { max-width: 46rem; }
+  .foto-hero__tekst :global(.btn) { margin-top: var(--space-m); }
+  /* Op gsm loopt de tekst over de volle breedte: verloop gelijkmatiger donker */
+  @media (max-width: 820px) { .foto-hero::before { background: linear-gradient(71deg, var(--color-hero-from) 0%, rgb(2 61 57 / 0.55) 100%); } }
+</style>
