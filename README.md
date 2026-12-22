@@ -32,7 +32,7 @@ Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-
    - Turnstile-widget aanmaken; site key in `site.config.ts`.
    - Secrets instellen: `TURNSTILE_SECRET_KEY` + `SMTP_PASSWORD` (bij `provider: 'smtp'`) of `BREVO_API_KEY` (bij `provider: 'brevo'`).
 7. **Bij een overzet van een bestaande site:** alle oude URL's doorverwijzen in `public/_redirects`.
-8. **Live zetten:** domein bij `routes` in `wrangler.jsonc`, `site.url` invullen, `noindex` op de homepage weghalen.
+8. **Live zetten:** domein bij `routes` in `wrangler.jsonc`, `site.url` invullen, `noindex` op de homepage weghalen. Zet in Cloudflare bij de zone **Always Use HTTPS** aan (SSL/TLS → Edge Certificates), anders blijft `http://` gewoon laden zonder doorverwijzing.
 9. **Meten:** Search Console (domeineigendom, verificatie via DNS-TXT in Cloudflare, `sitemap-index.xml` indienen), GA4-id in `site.config.ts`, GA4 koppelen aan Search Console, site toevoegen aan de uptime-monitoring.
 
 ## Mailverzending
@@ -55,6 +55,7 @@ De Content-Security-Policy in `public/_headers` laat alleen de eigen site, Turns
 - [ ] `og-image.jpg` (1200×630) en favicon van de klant
 - [ ] Geen `noindex` meer op pagina's die gevonden moeten worden
 - [ ] Doorverwijzingen voor oude URL's (bij een overzet)
+- [ ] Cloudflare **Always Use HTTPS** staat aan: `http://domein.be` verwijst door naar `https://`
 - [ ] Search Console geverifieerd en sitemap ingediend
 - [ ] GA4-id ingevuld (of bewust leeg: dan ook geen cookiebanner)
 - [ ] Uptime-monitoring toegevoegd
