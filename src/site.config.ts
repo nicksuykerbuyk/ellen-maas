@@ -63,13 +63,13 @@ export const site = {
      * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
      * Bij brevo: een geverifieerde afzender in Brevo.
      */
-    from: { email: 'website@ellenmaas.be', name: 'Website Ellen Maas' },
+    from: { email: 'info@ellenmaas.be', name: 'Website Ellen Maas' },
     smtp: {
       /** Bij MXroute: de servernaam uit het MXroute-panel (bv. xxx.mxrouting.net) */
       host: 'mail.billiebranding.be',
       /** 465 = TLS (aanbevolen), 587 = STARTTLS */
       port: 465,
-      username: 'website@ellenmaas.be',
+      username: 'info@ellenmaas.be',
       /** Naam van de mailprovider voor de privacyverklaring (bv. 'MXroute') */
       providerName: 'MXroute',
     },
