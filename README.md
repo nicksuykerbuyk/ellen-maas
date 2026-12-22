@@ -33,7 +33,10 @@ Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-
    - Secrets instellen: `TURNSTILE_SECRET_KEY` + `SMTP_PASSWORD` (bij `provider: 'smtp'`) of `BREVO_API_KEY` (bij `provider: 'brevo'`).
 7. **Bij een overzet van een bestaande site:** alle oude URL's doorverwijzen in `public/_redirects`.
 8. **Live zetten:** domein bij `routes` in `wrangler.jsonc`, `site.url` invullen, `noindex` op de homepage weghalen. Zet in Cloudflare bij de zone **Always Use HTTPS** aan (SSL/TLS → Edge Certificates), anders blijft `http://` gewoon laden zonder doorverwijzing.
-9. **Meten:** Search Console (domeineigendom, verificatie via DNS-TXT in Cloudflare, `sitemap-index.xml` indienen), GA4-id in `site.config.ts`, GA4 koppelen aan Search Console, site toevoegen aan de uptime-monitoring.
+9. **Meten:**
+   - **Cloudflare Web Analytics (standaard, altijd):** in Cloudflare → Web Analytics staat de zone normaal al. Zet ze op **Enable** (niet "Enable, excluding visitor data in the EU": dan meet je geen Belgische bezoekers). Cloudflare voegt het script automatisch in; de CSP in `public/_headers` laat het al toe. Geen cookies, dus geen cookiebanner.
+   - Search Console (domeineigendom, verificatie via DNS-TXT in Cloudflare, `sitemap-index.xml` indienen) en site toevoegen aan de uptime-monitoring.
+   - Google Analytics of de Meta-pixel alleen als de klant het echt nodig heeft: id in `site.config.ts` → `analytics` (dan verschijnt de cookiebanner; de scripts laden pas na "Aanvaarden"). GA4 koppelen aan Search Console.
 
 ## Mailverzending
 
@@ -42,22 +45,34 @@ Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-
 
 Het formulier slaat niets op: de gegevens gaan alleen door naar de mailbox.
 
-## Externe inhoud insluiten
+## GDPR: cookies en privacy (vervangt Complianz)
 
-De Content-Security-Policy in `public/_headers` laat alleen de eigen site, Turnstile en Google Analytics toe. Sluit een klant iets anders in (Google Maps, YouTube, Calendly, …), voeg dat domein dan toe aan de juiste regel (`frame-src`, `script-src`, `img-src`) en zet de dienst bij `privacy.extraProcessors`.
+Standaard heeft een site **geen cookiebanner nodig**: Cloudflare Web Analytics werkt zonder cookies, lettertypes staan op de site zelf en er laadt niets van Google of Meta. De privacyverklaring (`/privacy`) bouwt zichzelf op uit `site.config.ts`.
+
+- **Cookiebanner** (`CookieBanner.astro`): verschijnt alleen als `analytics.ga4Id` of `analytics.metaPixelId` ingevuld is. Volgt de cookie-checklist van de GBA: niets laden vóór toestemming, "Weigeren" en "Aanvaarden" even opvallend op dezelfde laag, keuze te wijzigen via "Cookie-instellingen" in de footer, na 6 maanden opnieuw vragen.
+- **YouTube, Google Maps, … insluiten:** altijd via `<Embed>` (laadt pas na een klik, dus geen banner nodig):
+  ```astro
+  <Embed type="youtube" id="VIDEO_ID" title="Rondleiding in de zaak" />
+  <Embed type="maps" src="https://www.google.com/maps/embed?pb=…" title="Kaart naar de zaak" />
+  ```
+  Daarna het domein toevoegen aan `frame-src` in `public/_headers` (YouTube: `https://www.youtube-nocookie.com`, Maps: `https://www.google.com`) en `'youtube'` / `'maps'` in `privacy.embeds` zetten.
+- **Andere diensten** (Calendly, een boekingstool, …): `<Embed type="iframe" provider="Calendly" …>`, domein in de CSP en de dienst bij `privacy.extraProcessors`.
+
+De Content-Security-Policy in `public/_headers` laat alleen de eigen site, Cloudflare (Web Analytics, Turnstile) en Google Analytics toe.
 
 ## Checklist voor de livegang
 
 - [ ] `site.url` = het echte domein
 - [ ] Echte Turnstile-sleutels (de testsleutel uit de starter laat alles door)
 - [ ] Formulier getest: mail komt aan, reply-to is de bezoeker
-- [ ] `privacy.retention` en `privacy.updated` ingevuld, `extraProcessors` volledig
+- [ ] `privacy.retention` en `privacy.updated` ingevuld, `embeds` en `extraProcessors` volledig
 - [ ] `og-image.jpg` (1200×630) en favicon van de klant
 - [ ] Geen `noindex` meer op pagina's die gevonden moeten worden
 - [ ] Doorverwijzingen voor oude URL's (bij een overzet)
 - [ ] Cloudflare **Always Use HTTPS** staat aan: `http://domein.be` verwijst door naar `https://`
 - [ ] Search Console geverifieerd en sitemap ingediend
-- [ ] GA4-id ingevuld (of bewust leeg: dan ook geen cookiebanner)
+- [ ] Cloudflare Web Analytics op **Enable** (niet de EU-uitsluiting) en na de livegang komen er bezoeken binnen
+- [ ] GA4 / Meta-pixel alleen indien nodig (leeg = geen cookiebanner)
 - [ ] Uptime-monitoring toegevoegd
 
 ## Lokaal

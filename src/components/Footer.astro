@@ -1,5 +1,6 @@
 ---
 import { site } from '../site.config';
+import { needsConsent } from '../lib/consent';
 
 const { contact, socials } = site;
 const year = new Date().getFullYear();
@@ -37,7 +38,7 @@ const labels: Record<string, string> = { facebook: 'Facebook', instagram: 'Insta
     <p>© {year} {site.name}</p>
     <ul>
       <li><a href="/privacy">Privacyverklaring</a></li>
-      {site.analytics.ga4Id && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
+      {needsConsent && <li><button type="button" data-cookie-settings>Cookie-instellingen</button></li>}
       <li>Website door <a href="https://billiebranding.be" target="_blank" rel="noopener">Billie Branding</a></li>
     </ul>
   </div>

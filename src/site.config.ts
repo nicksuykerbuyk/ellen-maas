@@ -74,11 +74,16 @@ export const site = {
   },
 
   /**
-   * Google Analytics 4. Leeg = geen tracking en geen cookiebanner.
-   * Ingevuld = cookiebanner verschijnt, GA laadt pas na toestemming.
+   * Bezoekersstatistieken gebeuren standaard via Cloudflare Web Analytics (zonder cookies,
+   * automatisch ingevoegd door Cloudflare, aan te zetten per zone in het dashboard).
+   * Google Analytics 4 en de Meta-pixel alleen als de klant het echt nodig heeft.
+   * Allebei leeg = geen trackers en geen cookiebanner (standaard).
+   * Eén ingevuld = cookiebanner verschijnt, het script laadt pas na toestemming.
    */
   analytics: {
     ga4Id: '',
+    /** Meta-pixel-id. Ook de CSP in public/_headers aanvullen (zie CookieBanner.astro). */
+    metaPixelId: '',
   },
 
   /**
@@ -90,7 +95,9 @@ export const site = {
     updated: '2026-12-03',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
-    /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool, ingesloten YouTube-video's) */
+    /** Ingesloten inhoud via <Embed> (laadt pas na een klik): 'youtube' en/of 'maps' */
+    embeds: [] as ('youtube' | 'maps')[],
+    /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool of een andere <Embed type="iframe">) */
     extraProcessors: [] as { name: string; purpose: string; url: string }[],
   },
 };
